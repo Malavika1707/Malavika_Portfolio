@@ -1,0 +1,86 @@
+{% extends "backend/base.html" %}
+
+{% block title %}Site Settings{% endblock %}
+{% block page_title %}Site Settings{% endblock %}
+
+{% block content %}
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="card-panel">
+        <h5 class="mb-3">General Information</h5>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label fw-medium">Site Name</label>
+                <input type="text" name="site_name" class="form-control" value="{{ settings.site_name }}" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-medium">Site Tagline</label>
+                <input type="text" name="site_tagline" class="form-control" value="{{ settings.site_tagline }}">
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-medium">Meta Description (SEO)</label>
+                <textarea name="meta_description" class="form-control" rows="2">{{ settings.meta_description }}</textarea>
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-medium">Meta Keywords (SEO)</label>
+                <input type="text" name="meta_keywords" class="form-control" value="{{ settings.meta_keywords }}" placeholder="portfolio, professional, mba">
+            </div>
+        </div>
+    </div>
+
+    <div class="card-panel">
+        <h5 class="mb-3">Social Links</h5>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label fw-medium">LinkedIn URL</label>
+                <input type="url" name="linkedin_url" class="form-control" value="{{ settings.linkedin_url }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-medium">GitHub URL</label>
+                <input type="url" name="github_url" class="form-control" value="{{ settings.github_url }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-medium">Instagram URL</label>
+                <input type="url" name="instagram_url" class="form-control" value="{{ settings.instagram_url }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-medium">Twitter / X URL</label>
+                <input type="url" name="twitter_url" class="form-control" value="{{ settings.twitter_url }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-medium">Facebook URL</label>
+                <input type="url" name="facebook_url" class="form-control" value="{{ settings.facebook_url }}">
+            </div>
+        </div>
+    </div>
+
+    <div class="card-panel">
+        <h5 class="mb-3">Contact Information (Footer)</h5>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label fw-medium">Address Line 1</label>
+                <input type="text" name="address_line1" class="form-control" value="{{ settings.address_line1 }}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-medium">Address Line 2</label>
+                <input type="text" name="address_line2" class="form-control" value="{{ settings.address_line2 }}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-medium">Address Line 3</label>
+                <input type="text" name="address_line3" class="form-control" value="{{ settings.address_line3 }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-medium">Phone</label>
+                <input type="text" name="footer_phone" class="form-control" value="{{ settings.footer_phone }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-medium">Email</label>
+                <input type="email" name="footer_email" class="form-control" value="{{ settings.footer_email }}">
+            </div>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-gold"><i class="bi bi-check-lg"></i> Save Settings</button>
+</form>
+{% endblock %}

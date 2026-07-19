@@ -1,0 +1,32 @@
+{% extends "frontend/base.html" %}
+
+{% block content %}
+<section class="legal-page section-padding" style="padding-top: 120px;">
+  <div class="container">
+    <div class="section-header" data-animate="fade-up">
+      <h2 class="section-title">Privacy Policy</h2>
+    </div>
+    <div class="legal-content" data-animate="fade-up">
+      <p><strong>Last Updated:</strong> {{ site.site_name|default:"Portfolio" }}</p>
+
+      <h3>Information We Collect</h3>
+      <p>When you use the contact form on this website, we collect your name, email address, phone number (if provided), and message content solely to respond to your inquiry.</p>
+
+      <h3>How We Use Your Information</h3>
+      <p>Your information is used exclusively to respond to your message. We do not sell, rent, or share your personal data with third parties.</p>
+
+      <h3>Data Storage</h3>
+      <p>Contact submissions are stored securely and accessed only by the site administrator. Data is retained only as long as necessary to address your inquiry.</p>
+
+      <h3>Cookies</h3>
+      <p>This website uses only essential cookies required for security (CSRF protection). No tracking or analytics cookies are used.</p>
+
+      <h3>Your Rights</h3>
+      <p>You may request deletion of any data you have submitted by contacting us directly via email.</p>
+
+      <h3>Contact</h3>
+      <p>For privacy-related questions, please use the contact form or email the site administrator directly.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

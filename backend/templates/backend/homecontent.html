@@ -1,0 +1,36 @@
+{% extends "backend/base.html" %}
+
+{% block title %}Home / Hero{% endblock %}
+{% block page_title %}Home / Hero Section{% endblock %}
+
+{% block content %}
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="update_hero">
+    <div class="card-panel">
+        <h5 class="mb-3">Hero Content</h5>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label fw-medium">Full Name</label>
+                <input type="text" name="name" class="form-control" value="{{ content.name }}" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-medium">Role / Title</label>
+                <input type="text" name="role" class="form-control" value="{{ content.role }}" required>
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-medium">Hero Subtitle</label>
+                <textarea name="hero_subtitle" class="form-control" rows="2">{{ content.hero_subtitle }}</textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-medium">Profile Image</label>
+                <input type="file" name="profile_image" class="form-control" accept="image/*">
+                {% if content.profile_image %}
+                <small class="text-muted d-block mt-1">Current: {{ content.profile_image.name }}</small>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-gold"><i class="bi bi-check-lg"></i> Save Hero Content</button>
+</form>
+{% endblock %}

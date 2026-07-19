@@ -1,0 +1,123 @@
+{% extends "backend/base.html" %}
+
+{% block title %}Resume{% endblock %}
+{% block page_title %}Resume Management{% endblock %}
+
+{% block content %}
+<div class="card-panel">
+    <h5 class="mb-3">Resume File</h5>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="upload_resume">
+        <div class="row align-items-end g-3">
+            <div class="col-md-8">
+                <input type="file" name="resume" class="form-control" accept=".pdf,.doc,.docx">
+                {% if content.resume %}
+                <small class="text-muted d-block mt-1">Current: {{ content.resume.name }}</small>
+                {% endif %}
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+                <button type="submit" class="btn btn-gold">Upload</button>
+            </div>
+        </div>
+    </form>
+    {% if content.resume %}
+    <form method="post" class="mt-2">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="delete_resume">
+        <button type="submit" class="btn btn-sm btn-outline-danger"
+                onclick="return confirm('Delete uploaded resume?');">
+            <i class="bi bi-trash"></i> Remove resume
+        </button>
+    </form>
+    {% endif %}
+</div>
+
+<div class="card-panel">
+    <h5 class="mb-3">Education</h5>
+    <form method="post" class="mb-4">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_education">
+        <div class="row g-2">
+            <div class="col-md-3">
+                <input type="text" name="degree" class="form-control" placeholder="Degree" required>
+            </div>
+            <div class="col-md-3">
+                <input type="text" name="institution" class="form-control" placeholder="Institution" required>
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="year_range" class="form-control" placeholder="2020 - 2024" required>
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="degree_level" class="form-control" placeholder="Level">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-gold w-100">Add</button>
+            </div>
+        </div>
+    </form>
+
+    {% for edu in educations %}
+    <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+        <div>
+            <strong>{{ edu.degree }}</strong> — {{ edu.institution }}
+            <br><small class="text-muted">{{ edu.year_range }} | {{ edu.degree_level }}</small>
+        </div>
+        <form method="post" style="margin:0;">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="delete_education">
+            <input type="hidden" name="education_id" value="{{ edu.id }}">
+            <button type="submit" class="btn btn-sm btn-outline-danger"
+                    onclick="return confirm('Delete this education entry?');">
+                <i class="bi bi-trash"></i>
+            </button>
+        </form>
+    </div>
+    {% empty %}
+    <p class="text-muted">No education entries yet.</p>
+    {% endfor %}
+</div>
+
+<div class="card-panel">
+    <h5 class="mb-3">Experience</h5>
+    <form method="post" class="mb-4">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_experience">
+        <div class="row g-2">
+            <div class="col-md-3">
+                <input type="text" name="position" class="form-control" placeholder="Position" required>
+            </div>
+            <div class="col-md-3">
+                <input type="text" name="company" class="form-control" placeholder="Company" required>
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="duration" class="form-control" placeholder="2022 - Present" required>
+            </div>
+            <div class="col-md-4">
+                <input type="text" name="description" class="form-control" placeholder="Brief description" required>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-gold mt-2">Add Experience</button>
+    </form>
+
+    {% for exp in experiences %}
+    <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+        <div>
+            <strong>{{ exp.position }}</strong> at {{ exp.company }}
+            <br><small class="text-muted">{{ exp.duration }} — {{ exp.description|truncatewords:15 }}</small>
+        </div>
+        <form method="post" style="margin:0;">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="delete_experience">
+            <input type="hidden" name="experience_id" value="{{ exp.id }}">
+            <button type="submit" class="btn btn-sm btn-outline-danger"
+                    onclick="return confirm('Delete this experience entry?');">
+                <i class="bi bi-trash"></i>
+            </button>
+        </form>
+    </div>
+    {% empty %}
+    <p class="text-muted">No experience entries yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

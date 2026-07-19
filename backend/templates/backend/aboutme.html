@@ -1,0 +1,102 @@
+{% extends "backend/base.html" %}
+
+{% block title %}About Me{% endblock %}
+{% block page_title %}About Me{% endblock %}
+
+{% block content %}
+<form method="post" enctype="multipart/form-data" action="{% url 'backend:aboutme' %}">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="update_about">
+
+    <div class="card-panel">
+        <h5 class="mb-3">About Section</h5>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label fw-medium">About Title</label>
+                <input type="text" name="about_title" class="form-control" value="{{ content.about_title }}">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-medium">Availability</label>
+                <input type="text" name="availability" class="form-control" value="{{ content.availability }}">
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-medium">About Paragraph 1</label>
+                <textarea name="about_paragraph1" class="form-control" rows="3">{{ content.about_paragraph1 }}</textarea>
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-medium">About Paragraph 2</label>
+                <textarea name="about_paragraph2" class="form-control" rows="3">{{ content.about_paragraph2 }}</textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-panel">
+        <h5 class="mb-3">About Section Image</h5>
+        <p class="text-muted small mb-2">This appears in the About Me section on the site. It's separate from your hero profile photo.</p>
+        <input type="file" name="about_image" class="form-control" accept="image/*">
+        {% if content.about_image %}
+        <small class="text-muted d-block mt-2">Current: {{ content.about_image.name }}</small>
+        <img src="{{ content.about_image.url }}" alt="About preview" style="max-width:180px;border-radius:12px;margin-top:10px;">
+        {% endif %}
+    </div>
+
+    <div class="card-panel">
+        <h5 class="mb-3">Personal Details</h5>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label fw-medium">Experience</label>
+                <input type="text" name="experience" class="form-control" value="{{ content.experience }}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-medium">Degree</label>
+                <input type="text" name="degree" class="form-control" value="{{ content.degree }}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-medium">Location</label>
+                <input type="text" name="location" class="form-control" value="{{ content.location }}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-medium">Email</label>
+                <input type="email" name="email" class="form-control" value="{{ content.email }}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-medium">Phone</label>
+                <input type="text" name="phone" class="form-control" value="{{ content.phone }}">
+            </div>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-gold"><i class="bi bi-check-lg"></i> Save About Info</button>
+</form>
+
+<hr class="my-4">
+
+<div class="card-panel">
+    <h5 class="mb-3">Skills</h5>
+    <form method="post" action="{% url 'backend:aboutme' %}" class="mb-3">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_skill">
+        <div class="input-group">
+            <input type="text" name="skill_name" class="form-control" placeholder="Add a new skill..." required>
+            <button type="submit" class="btn btn-gold">Add</button>
+        </div>
+    </form>
+    <div class="d-flex flex-wrap gap-2">
+        {% for skill in skills %}
+        <form method="post" action="{% url 'backend:aboutme' %}" class="d-inline">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="delete_skill">
+            <input type="hidden" name="skill_id" value="{{ skill.id }}">
+            <span class="badge bg-light text-dark border px-3 py-2">
+                {{ skill.name }}
+                <button type="submit" class="btn btn-sm p-0 ms-2 text-danger border-0 bg-transparent" title="Delete">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </span>
+        </form>
+        {% empty %}
+        <p class="text-muted mb-0">No skills added yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

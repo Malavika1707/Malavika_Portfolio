@@ -1,0 +1,14 @@
+{% extends "frontend/base.html" %}
+
+{% block body_class %}error-page{% endblock %}
+
+{% block content %}
+<section class="error-section section-padding">
+  <div class="container text-center">
+    <h1 class="error-code">404</h1>
+    <h2 class="error-title">Page Not Found</h2>
+    <p class="error-text">The page you're looking for doesn't exist or has been moved.</p>
+    <a href="{% url 'index' %}" class="btn btn-primary">Back to Home</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>{{ site.site_name|default:"Portfolio" }}</title>
+  <meta name="description" content="{{ site.meta_description|default:'Professional Portfolio' }}">
+  <meta name="keywords" content="{{ site.meta_keywords|default:'portfolio, professional' }}">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+
+  <div id="preloader">
+    <div class="loader"></div>
+  </div>
+
+  <header id="header" class="header">
+    <div class="container">
+      <a href="{% url 'index' %}" class="logo">
+        {{ site.site_name|default:"Portfolio" }}
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{% url 'index' %}#hero" class="nav-link">Home</a></li>
+          <li><a href="{% url 'index' %}#about" class="nav-link">About</a></li>
+          <li><a href="{% url 'index' %}#resume" class="nav-link">Resume</a></li>
+          <li><a href="{% url 'index' %}#portfolio" class="nav-link">Portfolio</a></li>
+          <li><a href="{% url 'index' %}#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <button class="mobile-nav-toggle" aria-label="Toggle navigation">
+          <i class="bi bi-list"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="{% url 'index' %}" class="footer-logo">{{ site.site_name|default:"Portfolio" }}</a>
+          <p>{{ site.site_tagline|default:"Dedicated professional focused on delivering excellence." }}</p>
+          <div class="social-links">
+            {% if site.linkedin_url %}<a href="{{ site.linkedin_url }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>{% endif %}
+            {% if site.github_url %}<a href="{{ site.github_url }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>{% endif %}
+            {% if site.twitter_url %}<a href="{{ site.twitter_url }}" target="_blank" rel="noopener" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>{% endif %}
+            {% if site.instagram_url %}<a href="{{ site.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>{% endif %}
+            {% if site.facebook_url %}<a href="{{ site.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>{% endif %}
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="{% url 'index' %}#hero">Home</a></li>
+            <li><a href="{% url 'index' %}#about">About</a></li>
+            <li><a href="{% url 'index' %}#resume">Resume</a></li>
+            <li><a href="{% url 'index' %}#portfolio">Portfolio</a></li>
+            <li><a href="{% url 'index' %}#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          {% if site.address_line1 %}<p><i class="bi bi-geo-alt"></i> {{ site.address_line1 }}{% if site.address_line2 %}, {{ site.address_line2 }}{% endif %}</p>
+          {% elif home_content.location %}<p><i class="bi bi-geo-alt"></i> {{ home_content.location }}</p>{% endif %}
+          {% if site.footer_phone %}<p><i class="bi bi-telephone"></i> {{ site.footer_phone }}</p>
+          {% elif home_content.phone %}<p><i class="bi bi-telephone"></i> {{ home_content.phone }}</p>{% endif %}
+          {% if site.footer_email %}<p><i class="bi bi-envelope"></i> {{ site.footer_email }}</p>
+          {% elif home_content.email %}<p><i class="bi bi-envelope"></i> {{ home_content.email }}</p>{% endif %}
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> {{ site.site_name|default:"Portfolio" }}. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scroll-top" class="scroll-top" aria-label="Scroll to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="{% static 'assets/js/main.js' %}"></script>
+</body>
+
+</html>

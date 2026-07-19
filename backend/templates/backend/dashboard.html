@@ -1,0 +1,68 @@
+{% extends "backend/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card-panel text-center">
+            <i class="bi bi-briefcase fs-1 text-primary"></i>
+            <h3 class="mt-2 mb-0">{{ project_count }}</h3>
+            <p class="text-muted mb-0">Projects</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-panel text-center">
+            <i class="bi bi-envelope fs-1 text-success"></i>
+            <h3 class="mt-2 mb-0">{{ message_count }}</h3>
+            <p class="text-muted mb-0">Messages</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-panel text-center">
+            <i class="bi bi-mortarboard fs-1 text-warning"></i>
+            <h3 class="mt-2 mb-0">{{ education_count }}</h3>
+            <p class="text-muted mb-0">Education Entries</p>
+        </div>
+    </div>
+</div>
+
+<div class="card-panel">
+    <h5 class="mb-3">Quick Actions</h5>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'backend:homecontent' %}" class="btn btn-outline-primary">
+            <i class="bi bi-pencil"></i> Edit Hero Section
+        </a>
+        <a href="{% url 'backend:portfolio' %}" class="btn btn-outline-primary">
+            <i class="bi bi-plus-circle"></i> Add Project
+        </a>
+        <a href="{% url 'backend:contact' %}" class="btn btn-outline-primary">
+            <i class="bi bi-envelope-open"></i> View Messages
+        </a>
+        <a href="{% url 'backend:site_settings' %}" class="btn btn-outline-primary">
+            <i class="bi bi-gear"></i> Site Settings
+        </a>
+    </div>
+</div>
+
+{% if recent_messages %}
+<div class="card-panel">
+    <h5 class="mb-3">Recent Messages</h5>
+    <div class="table-responsive">
+        <table class="table table-sm">
+            <thead><tr><th>Name</th><th>Subject</th><th>Date</th></tr></thead>
+            <tbody>
+                {% for msg in recent_messages %}
+                <tr>
+                    <td>{{ msg.name }}</td>
+                    <td>{{ msg.subject }}</td>
+                    <td>{{ msg.created_at|date:"M d, Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

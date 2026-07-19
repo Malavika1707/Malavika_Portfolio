@@ -1,0 +1,318 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section id="hero" class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text" data-animate="fade-up">
+        <span class="hero-greeting">Hello, I'm</span>
+        <h1 class="hero-name">{{ home_content.name|default:"Your Name" }}</h1>
+        <p class="hero-role">{{ home_content.role|default:"Professional" }}</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Get in Touch</a>
+          {% if resume_url %}
+          <a href="{{ resume_url }}" class="btn btn-outline" target="_blank" rel="noopener">Download CV</a>
+          {% endif %}
+        </div>
+        <div class="hero-social">
+          {% if site.linkedin_url %}
+          <a href="{{ site.linkedin_url }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          {% endif %}
+          {% if site.github_url %}
+          <a href="{{ site.github_url }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          {% endif %}
+          {% if site.twitter_url %}
+          <a href="{{ site.twitter_url }}" target="_blank" rel="noopener" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+          {% endif %}
+          {% if site.instagram_url %}
+          <a href="{{ site.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="hero-image" data-animate="fade-left">
+        {% if home_content.profile_image %}
+        <div class="hero-img-wrapper">
+          <img src="{{ home_content.profile_image.url }}" alt="{{ home_content.name }}">
+        </div>
+        {% else %}
+        <div class="hero-img-wrapper hero-img-placeholder">
+          <i class="bi bi-person"></i>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="hero-bg-decoration"></div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about section-padding">
+  <div class="container">
+    <div class="section-header" data-animate="fade-up">
+      <span class="section-subtitle">Get to Know Me</span>
+      <h2 class="section-title">{{ home_content.about_title|default:"About Me" }}</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-image" data-animate="fade-right">
+        {% if home_content.about_image %}
+        <div class="about-img-wrapper">
+          <img src="{{ home_content.about_image.url }}" alt="About {{ home_content.name }}">
+        </div>
+        {% elif home_content.profile_image %}
+        <div class="about-img-wrapper">
+          <img src="{{ home_content.profile_image.url }}" alt="About {{ home_content.name }}">
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="about-content" data-animate="fade-left">
+        <p class="about-text">{{ home_content.about_paragraph1|default:"" }}</p>
+        <p class="about-text">{{ home_content.about_paragraph2|default:"" }}</p>
+
+        <div class="about-details">
+          <div class="detail-item">
+            <span class="detail-label">Degree</span>
+            <span class="detail-value">{{ home_content.degree|default:"" }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Experience</span>
+            <span class="detail-value">{{ home_content.experience|default:"" }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Location</span>
+            <span class="detail-value">{{ home_content.location|default:"" }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Email</span>
+            <span class="detail-value">{{ home_content.email|default:"" }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Phone</span>
+            <span class="detail-value">{{ home_content.phone|default:"" }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Availability</span>
+            <span class="detail-value availability-badge">{{ home_content.availability|default:"Open to Work" }}</span>
+          </div>
+        </div>
+
+        {% if skills %}
+        <div class="about-skills">
+          <h3>Core Skills</h3>
+          <div class="skills-list">
+            {% for skill in skills %}
+            <span class="skill-tag">{{ skill.name }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Resume Section -->
+<section id="resume" class="resume section-padding">
+  <div class="container">
+    <div class="section-header" data-animate="fade-up">
+      <span class="section-subtitle">My Journey</span>
+      <h2 class="section-title">Resume</h2>
+    </div>
+
+    <div class="resume-grid">
+      <!-- Education -->
+      {% if educations %}
+      <div class="resume-column" data-animate="fade-right">
+        <h3 class="resume-column-title"><i class="bi bi-mortarboard"></i> Education</h3>
+        <div class="timeline">
+          {% for edu in educations %}
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">{{ edu.year_range }}</span>
+              <h4 class="timeline-title">{{ edu.degree }}</h4>
+              <p class="timeline-subtitle">{{ edu.institution }}</p>
+              {% if edu.degree_level %}
+              <span class="timeline-badge">{{ edu.degree_level }}</span>
+              {% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Experience -->
+      {% if experiences %}
+      <div class="resume-column" data-animate="fade-left">
+        <h3 class="resume-column-title"><i class="bi bi-briefcase"></i> Experience</h3>
+        <div class="timeline">
+          {% for exp in experiences %}
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">{{ exp.duration }}</span>
+              <h4 class="timeline-title">{{ exp.position }}</h4>
+              <p class="timeline-subtitle">{{ exp.company }}</p>
+              {% if exp.description %}
+              <p class="timeline-description">{{ exp.description }}</p>
+              {% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    {% if resume_url %}
+    <div class="resume-download" data-animate="fade-up">
+      <a href="{{ resume_url }}" class="btn btn-primary" target="_blank" rel="noopener">
+        <i class="bi bi-download"></i> Download Full Resume
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Portfolio Section -->
+{% if projects %}
+<section id="portfolio" class="portfolio section-padding">
+  <div class="container">
+    <div class="section-header" data-animate="fade-up">
+      <span class="section-subtitle">My Work</span>
+      <h2 class="section-title">Portfolio</h2>
+    </div>
+
+    <div class="portfolio-grid">
+      {% for project in projects %}
+      <div class="portfolio-card" data-animate="fade-up" data-animate-delay="{{ forloop.counter0 }}00">
+        <div class="portfolio-card-inner">
+          {% if project.image %}
+          <div class="portfolio-image">
+            <img src="{{ project.image.url }}" alt="{{ project.title }}">
+          </div>
+          {% endif %}
+          <div class="portfolio-content">
+            <span class="portfolio-date">{{ project.date }}</span>
+            <h3 class="portfolio-title">{{ project.title }}</h3>
+            <p class="portfolio-description">{{ project.description|truncatewords:25 }}</p>
+            {% if project.tech_stack %}
+            <div class="portfolio-tech">
+              {% for tech in project.tech_stack.split %}
+              <span class="tech-tag">{{ tech }}</span>
+              {% endfor %}
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Contact Section -->
+<section id="contact" class="contact section-padding">
+  <div class="container">
+    <div class="section-header" data-animate="fade-up">
+      <span class="section-subtitle">Let's Connect</span>
+      <h2 class="section-title">Contact Me</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info" data-animate="fade-right">
+        <div class="contact-info-card">
+          <h3>Let's talk about your next opportunity</h3>
+          <p>Feel free to reach out for collaborations, opportunities, or just a friendly conversation.</p>
+
+          <div class="contact-details">
+            {% if home_content.email %}
+            <div class="contact-detail-item">
+              <i class="bi bi-envelope"></i>
+              <div>
+                <span class="label">Email</span>
+                <a href="mailto:{{ home_content.email }}">{{ home_content.email }}</a>
+              </div>
+            </div>
+            {% endif %}
+
+            {% if home_content.phone %}
+            <div class="contact-detail-item">
+              <i class="bi bi-telephone"></i>
+              <div>
+                <span class="label">Phone</span>
+                <a href="tel:{{ home_content.phone }}">{{ home_content.phone }}</a>
+              </div>
+            </div>
+            {% endif %}
+
+            {% if home_content.location %}
+            <div class="contact-detail-item">
+              <i class="bi bi-geo-alt"></i>
+              <div>
+                <span class="label">Location</span>
+                <span>{{ home_content.location }}</span>
+              </div>
+            </div>
+            {% endif %}
+          </div>
+
+          <div class="contact-social">
+            {% if site.linkedin_url %}
+            <a href="{{ site.linkedin_url }}" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+            {% endif %}
+            {% if site.github_url %}
+            <a href="{{ site.github_url }}" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
+            {% endif %}
+            {% if site.twitter_url %}
+            <a href="{{ site.twitter_url }}" target="_blank" rel="noopener"><i class="bi bi-twitter-x"></i></a>
+            {% endif %}
+            {% if site.instagram_url %}
+            <a href="{{ site.instagram_url }}" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrapper" data-animate="fade-left">
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'success' }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+        <form action="{% url 'contact_submit' %}" method="post" class="contact-form">
+          {% csrf_token %}
+          <div class="form-row">
+            <div class="form-group">
+              <input type="text" name="name" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" name="email" placeholder="Your Email" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <input type="text" name="phone" placeholder="Phone (optional)">
+          </div>
+          <div class="form-group">
+            <input type="text" name="subject" placeholder="Subject" required>
+          </div>
+          <div class="form-group">
+            <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-submit">
+            <span>Send Message</span>
+            <i class="bi bi-send"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
